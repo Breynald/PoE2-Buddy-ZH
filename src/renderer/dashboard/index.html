@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: poe2pc-media: https://web.poecdn.com https://www.pathofexile.com https://raw.githubusercontent.com https://cdn.poe2db.tw; media-src poe2pc-media:" />
+    <title>PoE2 Buddy</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <img class="brand-mark" src="icons/logo.png" alt="" draggable="false" />
+      <div class="brand">
+        <h1>PoE2 Buddy</h1>
+        <p id="page-name">Dashboard</p>
+      </div>
+      <span id="game" class="game-pill" aria-live="polite"></span>
+      <button type="button" class="btn small" id="hud-toggle">收益浮窗</button>
+      <button type="button" class="btn small" id="hud-move" title="預覽並拖動浮窗，鎖定後可穿透滑鼠">移動浮窗</button>
+      <span id="version" class="version"></span>
+    </header>
+    <div class="layout">
+      <aside class="features" aria-label="Features">
+        <div id="tiles" class="tile-groups"></div>
+        <button id="rail-toggle" class="rail-toggle" type="button" aria-controls="tiles"></button>
+      </aside>
+      <main class="main" id="page-area">
+        <section class="card" id="session-card">
+          <div class="card-head">
+            <h2 id="session-title">This session</h2>
+            <span id="session-note" class="note"></span>
+            <button id="new-session" class="btn small" type="button"></button>
+          </div>
+          <div class="session-top">
+            <div class="clock-block">
+              <div id="clock" class="clock">0:00</div>
+              <div id="clock-label" class="clock-label"></div>
+            </div>
+            <div id="zone" class="zone"></div>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div id="zone-bar" class="zone-bar" aria-hidden="true"></div>
+          <div id="zone-legend" class="zone-legend"></div>
+          <div id="today" class="today"></div>
+        </section>
+        <section class="card" id="character-card">
+          <div id="char-backdrop" class="char-backdrop" aria-hidden="true"></div>
+          <div class="card-head">
+            <h2>Character</h2>
+            <select id="character" aria-label="Character to follow"></select>
+          </div>
+          <div id="character-body"></div>
+        </section>
+        <section class="card" id="maps-card">
+          <div class="card-head">
+            <h2>Maps this session</h2>
+          </div>
+          <div id="maps"></div>
+        </section>
+        <div id="settings-view" class="settings-view" hidden></div>
+      </main>
+    </div>
+    <footer id="update-banner" class="update-banner" role="status" aria-live="polite" hidden></footer>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

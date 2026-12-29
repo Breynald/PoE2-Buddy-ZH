@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+    <title>Overlay appearance</title>
+    <!-- The overlays' own style sheets draw the preview; appearance.css lays out the window around it. -->
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../tiers/tiers.css" />
+    <link rel="stylesheet" href="../reveal/reveal.css" />
+    <link rel="stylesheet" href="appearance.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <img class="brand-mark" src="../dashboard/icons/appearance.png" alt="" draggable="false" />
+      <div class="brand">
+        <h1>Overlay appearance</h1>
+        <p>Price check, mod tiers, screen check tags and the campaign guide. Changes show at once and are saved.</p>
+      </div>
+      <span id="saved" class="saved" aria-live="polite"></span>
+      <button id="reset" class="btn" type="button">Reset to defaults</button>
+    </header>
+    <div class="layout">
+      <aside class="controls" id="controls">
+        <section class="group" id="own">
+          <h2>Your themes</h2>
+          <div id="own-themes" class="themes" role="radiogroup" aria-label="Your themes"></div>
+          <div class="own-actions">
+            <button id="new-theme" class="btn" type="button" title="Copies the theme you have now, for you to change">New theme</button>
+            <button id="paste-theme" class="btn" type="button" title="Adds the theme you copied: from a friend, or an AI's answer">Paste theme</button>
+            <button id="open-themes" class="btn" type="button" title="Each theme is a file here. New and changed files show up by themselves">Open folder</button>
+            <button id="copy-instructions" class="btn" type="button" title="Give these to your AI agent and ask it for a theme">Copy AI instructions</button>
+          </div>
+          <p id="own-note" class="hint" role="status"></p>
+        </section>
+        <section class="group">
+          <h2>Built-in themes</h2>
+          <div id="themes" class="themes" role="radiogroup" aria-label="Theme"></div>
+        </section>
+        <section class="group">
+          <h2>Item text font</h2>
+          <div id="fonts" class="fonts" role="radiogroup" aria-label="Item text font"></div>
+        </section>
+        <section class="group">
+          <h2>Size and opacity</h2>
+          <div id="sliders" class="sliders"></div>
+        </section>
+      </aside>
+      <aside class="controls" id="editor" hidden aria-label="Edit theme"></aside>
+      <main class="stage">
+        <div class="stage-head">
+          <span>Preview</span>
+          <span class="stage-note">Sample item. Press your price check key in game to see the real overlay.</span>
+        </div>
+        <div id="preview" class="preview"></div>
+      </main>
+    </div>
+    <script src="appearance.js"></script>
+  </body>
+</html>

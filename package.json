@@ -1,0 +1,124 @@
+{
+  "name": "poe2-buddy-zh-local",
+  "version": "1.0.0",
+  "description": "PoE2 Buddy: price checks, loot filters, builds and more for Path of Exile 2.",
+  "author": "Camyana",
+  "main": "dist/main/index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node scripts/electron-dev.mjs .",
+    "dev": "npm run build && node scripts/electron-dev.mjs . --dev",
+    "designer": "npm run build && node scripts/electron-dev.mjs . --filter-designer",
+    "guides": "npm run build && node scripts/electron-dev.mjs . --money-guides",
+    "sales": "npm run build && node scripts/electron-dev.mjs . --sales",
+    "exchange": "npm run build && node scripts/electron-dev.mjs . --currency-exchange",
+    "bases": "npm run build && node scripts/electron-dev.mjs . --valuable-bases",
+    "market": "npm run build && node scripts/electron-dev.mjs . --trade-market",
+    "dashboard": "npm run build && node scripts/electron-dev.mjs . --dashboard",
+    "mod-data": "node scripts/build-mod-data.mjs",
+    "craft-data": "node scripts/build-craft-data.mjs",
+    "stat-sweep": "node scripts/stat-sweep.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "voice-pack": "node scripts/voice-pack.mjs",
+    "voices": "node scripts/voices.mjs",
+    "pob": "node scripts/pob.mjs",
+    "check-pob": "node scripts/check-pob.mjs",
+    "dist:win": "npm run build && npm run local:win",
+    "dist:portable": "npm run build && npm run local:win",
+    "release": "node -e \"throw Error('Local builds only')\"",
+    "install-shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1",
+    "uninstall-shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-shortcut.ps1 -Remove",
+    "test:e2e": "npm run build && playwright test",
+    "local:win": "node scripts/zh-local.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.5.1",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.10.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.2",
+    "rcedit": "^5.0.2",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "build": {
+    "appId": "local.poe2buddy.zh",
+    "productName": "PoE2 Buddy 繁中版",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "shortcutName": "PoE2 Buddy 繁中版",
+      "artifactName": "PoE2-Buddy-ZH-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PoE2-Buddy-ZH-${version}-portable.${ext}"
+    },
+    "directories": {
+      "output": "release"
+    },
+    "publish": null,
+    "extraResources": [
+      {
+        "from": "build/voices",
+        "to": "voices",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build/pob",
+        "to": "pob",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "assets/ocr.ps1",
+      "assets/foreground.ps1",
+      "assets/focus-game.ps1",
+      "assets/game-audio.ps1",
+      "dist/pob/**"
+    ],
+    "npmRebuild": false
+  },
+  "allowScripts": {
+    "electron": true,
+    "esbuild": true,
+    "uiohook-napi": true,
+    "electron-winstaller": true
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
