@@ -1,4 +1,4 @@
-# PoE2 Buddy 繁中版 1.0.0 · 原版介面測試包
+# PoE2 Buddy 繁中版 1.0.1 · 原版介面測試包
 
 在 Camyana 的 PoE2 Buddy 基礎上製作。保留原版主畫面、側欄、地圖回顧和錄影精靈。程式文字含離線機器翻譯與手動校訂。部分提示、攻略、詞綴與外部資料仍可能為英文或翻譯不準確。未簽章，僅供本機測試。
 
@@ -8,4 +8,10 @@
 4. 遊戲在前景並進入新地圖後，浮窗顯示符合條件的掉落。同類合併，每頁五種，自動輪播。今日依本地時間午夜切換，按掉落時間歸屬，包含尚未結束的本圖。金額為掉落時估價總和，無每小時收益，不扣成本，未定價不計金額。
 5. Windows 螢幕文字辨識只看畫面上可見的標籤，可能漏讀、重複或誤認，未拾取也可能計入。建議無邊框視窗模式。行情取自 poe.ninja，行情快取 15 分鐘，地圖追蹤清單通常在進圖時檢查 30 分鐘有效期，離線可能沿用舊資料。不同賽季或角色的當日紀錄未分開。
 
-原始碼建置：npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.0。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
+原始碼建置：npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.1。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
+
+## 1.0.1 · 繁中掉落辨識修正
+
+- 地面標籤和滑鼠提示同時顯示時，同名繁中物品只計一次。若標籤寫有數量，採用畫面中最高的明示數量。
+- 排除背包、倉庫和獨立提示框。前後兩次辨識都出現背包面板時，略過中間一次的孤立名稱。
+- 已有紀錄不會重算。同時掉落多件同名散件時可能少計，畫面只讀到名稱時仍可能誤計。離開視野超過 12 秒後再次出現，同一件物品可能重新計入。

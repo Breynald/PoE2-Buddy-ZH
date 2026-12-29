@@ -1,6 +1,6 @@
 {
   "name": "poe2-buddy-zh-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PoE2 Buddy: price checks, loot filters, builds and more for Path of Exile 2.",
   "author": "Camyana",
   "main": "dist/main/index.js",

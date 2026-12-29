@@ -2,7 +2,13 @@
 
 為使用繁體中文的《流亡黯道 2》玩家製作的 Windows 工具。保留原版主畫面和地圖回顧，加入繁中掉落辨識與可拖曳的收益浮窗。
 
-[下載 Windows x64 測試版](../../releases/tag/v1.0.0) · [使用與建置說明](README-ZH.md) · [上游文件](README.upstream.md)
+[下載 Windows x64 測試版](../../releases/tag/v1.0.1) · [使用與建置說明](README-ZH.md) · [上游文件](README.upstream.md)
+
+## 1.0.1 · 繁中掉落辨識修正
+
+- 地面標籤和滑鼠提示同時顯示時，同名繁中物品只計一次。若標籤寫有數量，採用畫面中最高的明示數量。
+- 排除背包、倉庫和獨立提示框。前後兩次辨識都出現背包面板時，略過中間一次的孤立名稱。
+- 已有紀錄不會重算。同時掉落多件同名散件時可能少計，畫面只讀到名稱時仍可能誤計。離開視野超過 12 秒後再次出現，同一件物品可能重新計入。
 
 ## 收益浮窗
 
@@ -24,7 +30,7 @@
 
 ## 建置
 
-依序執行 npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.0。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
+依序執行 npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.1。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
 
 ## 版本與授權
 

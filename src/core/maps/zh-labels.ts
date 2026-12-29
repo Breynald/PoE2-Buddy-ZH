@@ -36,8 +36,10 @@ export function mapLabels(lines: readonly string[]): string[] {
   for (const raw of lines) {
     if (!/\p{Script=Han}/u.test(raw)) { out.push(raw); continue; }
     const s = key(raw);
+    // Preserve the panel signal so adjacent OCR frames can use it too.
+    if (/^(物品欄|物品栏|物品欄位|物品栏位|物品背包|背包|倉庫|仓库|公會倉庫|公会仓库|儲物箱|储物箱|外觀商城|外观商城|交易)(?:[A-Za-z]|[：:]?\d+\/\d+)?$/u.test(raw.normalize('NFKC').replace(/[\s「」【】()\[\]]/gu,''))) return ['INVENTORY'];
     if (/^(物品栏|物品欄|背包|仓库|倉庫|储物箱|儲物箱|交易|仪式奖励|儀式獎勵|祭祀奖励|祭祀獎勵|祭祀恩典|祭祀獎賞|貢品|贡品)$/.test(s)) return [];
-    if (/^(堆叠|堆疊|物品等级|物品等級|物品需求|需求等级|需求等級|右键|右鍵)/.test(s)) { out.push('STACK SIZE:'); continue; }
+    if (/^(堆叠|堆疊|最大堆疊|最大堆叠|堆疊數量|堆叠数量|物品類別|物品类别|物品等級|物品等级|物品等級|物品需求|需求等级|需求等級|右键|右鍵|点击右键|點擊右鍵|點選右鍵|按下右鍵|按下右键)/.test(s)) { out.push('STACK SIZE:'); continue; }
     if (/[:：]/.test(raw)) { out.push(''); continue; }
     const label = s.replace(/^([1-9]\d{0,3})[×xX]/u,'').replace(/[×xX]([1-9]\d{0,3})$/u,'');
     const en = names.get(label);

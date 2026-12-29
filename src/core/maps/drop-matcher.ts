@@ -72,6 +72,7 @@ interface Frame {
   hovered: Set<string>;
   /** The inventory, a stash or a trade was open. */
   panel: boolean;
+  han: boolean;
 }
 
 /** Upper-case letters and digits only, single spaced; apostrophes dropped (OCR reads them inconsistently). */
@@ -149,6 +150,10 @@ export class DropMatcher {
         for (const name of frame.hovered) if (!frame.counts.has(name)) frame.counts.set(name, 1);
       }
       for (const [name, k] of frame.counts) {
+        // If the inventory title flickers for one scan, the surrounding
+        // panel frames are stronger evidence than an isolated Chinese name.
+        if (frame.han && this.recent.some(g => near(g) && g.panel)
+          && this.pending.some(g => near(g) && g.panel)) continue;
         const shadowed = [...this.recent, frame, ...this.pending].some((g) => near(g) && g.shadows.has(name));
         if (shadowed) continue;
         const state = this.seen.get(name) ?? { active: 0, last: -Infinity };
@@ -164,7 +169,7 @@ export class DropMatcher {
 
   /** Pass 1, one frame: label lines to count, and watched names read inside a sentence. */
   private read(time: number, lines: readonly string[], original: readonly string[]): Frame {
-    const frame: Frame = { time, counts: new Map(), shadows: new Set(), hovered: new Set(), panel: false };
+    const frame: Frame = { time, counts: new Map(), shadows: new Set(), hovered: new Set(), panel: false, han: false };
     const joined = normName(lines.join(' '));
     // The Ritual Favours shop lists Divines, omens etc. for Tribute: everything
     // named while it's open is shop stock, not loot.
@@ -177,6 +182,7 @@ export class DropMatcher {
 
     /** Watched items whose tooltip heading is up, and lines no name was found in. */
     const headings: Watched[] = [];
+    const hanCounts = new Map<string, number>();
     const unmatched: string[][] = [];
     lines.forEach((raw, li) => {
       // Chat and overlays ("Name: message", mixed case) are neither labels nor game
@@ -205,18 +211,30 @@ export class DropMatcher {
       // things that don't stack, flavour text. Tooltips show for items in shops,
       // stash and inventory too, so a heading is only a drop as below.
       // OCR often splits "Stack Size: 1/10" ("STACK" / "1110" / "• 1/10"), so look two lines on.
-      if (isTooltipBody(lines[li + 1]) || isTooltipBody(lines[li + 2])) {
+      // Chinese OCR can return both the ground label and the hover title.
+      // A printed count is stronger evidence than nearby tooltip text.
+      const han = /\p{Script=Han}/u.test(original[li] ?? '');
+      const stack = han ? /^(\d+)X /.exec(raw) : null;
+      if (han) frame.han = true;
+      if (han && !stack) {
+        // A translated item name (e.g. AN AUDIENCE WITH THE KING) can
+        // resemble English prose. Only trust actual body markers here.
+        const body = (s?: string) => !!s && (s === 'STACK SIZE:' || STACK_FRACTION.test(s.trim()) || /^STACK SIZE/i.test(s));
+        const next = lines[li + 1];
+        if (body(next) || (body(lines[li + 2]) && !this.watched.some(w => w.norm === normName(next ?? '')))) return;
+      }
+      if (!han && (isTooltipBody(lines[li + 1]) || isTooltipBody(lines[li + 2]))) {
         if (!sentence) headings.push(...found);
         return;
       }
       for (const { name } of found) {
         if (sentence) frame.shadows.add(name);
-        else {
-          const stack = /\p{Script=Han}/u.test(original[li] ?? '') ? /^(\d+)X /.exec(raw) : null;
-          frame.counts.set(name, (frame.counts.get(name) ?? 0) + Number(stack?.[1] ?? 1));
-        }
+        else if (han) {
+          hanCounts.set(name, Math.max(hanCounts.get(name) ?? 0, Number(stack?.[1] ?? 1)));
+        } else frame.counts.set(name, (frame.counts.get(name) ?? 0) + 1);
       }
     });
+    for (const [name, n] of hanCounts) frame.counts.set(name, Math.max(frame.counts.get(name) ?? 0, n));
     // Picking an item up means hovering its label, and the cursor hides part or all
     // of it while its tooltip is up: "OMEN OF" and, elsewhere, "OMEN OF LIGHT / Stack
     // Size: 1/10" (Greenhouse, Dec 19 2026: picked up within 2 s, the label never read
@@ -228,7 +246,7 @@ export class DropMatcher {
       if (unmatched.some((t) => isPartOf(t, item.norm))) frame.counts.set(item.name, 1);
       else frame.hovered.add(item.name);
     }
-    if (tooltip) for (const name of frame.counts.keys()) frame.counts.set(name, 1);
+    if (tooltip) for (const name of frame.counts.keys()) frame.counts.set(name, hanCounts.get(name) ?? 1);
     return frame;
   }
 

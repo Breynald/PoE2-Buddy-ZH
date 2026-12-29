@@ -38,3 +38,40 @@ it('splits adjacent labels only with a real gap and two known names',async()=>{
   line.words[1]!.x=98;
   expect(groundLabels(line)).toHaveLength(1);
 });
+
+const king = 'An Audience with the King';
+it('does not add a second copy when hovering a Chinese label during pickup', () => {
+  const frames = [
+    { time: 507040, lines: ['覲見國王', '地圖', '怪物', '覲 見 國 王'] },
+    { time: 525070, lines: ['覲見國王'] },
+    { time: 527080, lines: ['覲見國王', '地圖', '怪物', '觐见国王'] },
+  ];
+  expect(findDrops(frames, [king])).toEqual([
+    { name: king, time: 507040, count: 1 },
+    { name: king, time: 525070, count: 1 },
+  ]);
+});
+it('keeps the printed Chinese stack even with an extra title and tooltip text', () => {
+  for (const lines of [
+    ['2 × 神聖石','神聖石'], ['神聖石','神聖石 × 2'],
+    ['2 × 神聖石','神聖石','堆疊數量：2/10'],
+    ['神聖石 × 2','神聖石 × 2'],
+  ]) expect(scan(lines)).toEqual([{name:'Divine Orb',time:0,count:2}]);
+});
+it('keeps different names and counts later increases in the printed quantity', () => {
+  expect(findDrops([{time:0,lines:['神聖石','混沌石']},{time:2000,lines:['神聖石 × 3','神聖石']}],items))
+    .toEqual([{time:0,name:'Divine Orb',count:1},{time:0,name:'Chaos Orb',count:1},{time:2000,name:'Divine Orb',count:2}]);
+});
+
+
+
+it('ignores the inventory, a tooltip on its own and a one-frame missing panel title',()=>{
+  for(const lines of [['物 品 欄 (I)','神聖石'],['公會倉庫','神聖石'],['神聖石','堆疊數量：1/10'],['神聖石','物品等級：80']]){
+    expect(scan(lines)).toEqual([]);
+  }
+  expect(findDrops([{time:0,lines:['背包']},{time:2000,lines:['神聖石']},{time:4000,lines:['物品欄']}],items)).toEqual([]);
+});
+it('counts a visible label beside its tooltip and accepts a new drop after closing inventory',()=>{
+  expect(scan(['神聖石','神聖石','堆疊數量：1/10'])).toEqual([{name:'Divine Orb',time:0,count:1}]);
+  expect(findDrops([{time:0,lines:['背包']},{time:2000,lines:['覲見國王']}],[king])).toEqual([{name:king,time:2000,count:1}]);
+});
