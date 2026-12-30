@@ -42,5 +42,3 @@
 ## 版本與授權
 
 由 Breynald 維護的社群版本，基於 [Camyana 的 PoE2 Buddy v0.1.20](https://github.com/Camyana/poe2-price-checker/tree/39dbe781a858e216156688065a1065c5cc80eb8f)。請參閱 [MIT 授權](LICENSE-Buddy.txt) 和 [ExileAppraiser 物品名稱資料授權](assets/zh-items-LICENSE.txt)。
-
-此測試版未簽章。介面使用人工校訂和離線機器翻譯，部分動態訊息、攻略與外部資料仍可能顯示英文。估價不代表實際成交或拾取紀錄。
