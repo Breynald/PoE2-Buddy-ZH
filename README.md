@@ -2,7 +2,14 @@
 
 為使用繁體中文的《流亡黯道 2》玩家製作的 Windows 工具。保留原版主畫面和地圖回顧，加入繁中掉落辨識與可拖曳的收益浮窗。
 
-[下載 Windows x64 測試版](../../releases/tag/v1.0.1) · [使用與建置說明](README-ZH.md) · [上游文件](README.upstream.md)
+[下載 Windows x64 測試版](https://github.com/Breynald/PoE2-Buddy-ZH/releases/tag/v1.0.2) · [使用與建置說明](README-ZH.md) · [上游文件](README.upstream.md)
+
+## 1.0.2 · 底部收益橫欄
+
+- 深色金屬框搭配舊銅雕花，預設置於畫面下方中央，保留經驗條空間。
+- 左側顯示本圖收益，右側顯示今日累計，中間輪播掉落名稱、數量與估價。
+- 點「移動浮窗」即可拖曳，再按「鎖定」恢復滑鼠穿透。「底部置中」可在目前螢幕歸位。
+- 保留 1.0.1 的繁中同名去重與背包提示排除。螢幕辨識可能誤計，估價不代表已拾取或成交。
 
 ## 1.0.1 · 繁中掉落辨識修正
 
@@ -25,12 +32,12 @@
 1. 先從系統匣結束舊版。免安裝版請完整解壓後執行 PoE2-Buddy-ZH.exe，勿直接從壓縮檔啟動。
 2. 到「一般設定」確認 Client.txt，然後開啟「地圖回顧」，選擇門檻、同步過濾器 S 級及是否錄影。已設定者可用「重新設定」。若要追蹤較便宜的通貨，請降低門檻或逐行指定名稱。
 3. 按「移動浮窗」預覽，按住面板拖動後按「鎖定」。鎖定後點擊穿透，位置保存於本機。預覽資料不記帳。右上角可關閉浮窗。
-4. 遊戲在前景並進入新地圖後，浮窗顯示符合條件的掉落。同類合併，每頁五種，自動輪播。今日依本地時間午夜切換，按掉落時間歸屬，包含尚未結束的本圖。金額為掉落時估價總和，無每小時收益，不扣成本，未定價不計金額。
+4. 遊戲在前景並進入新地圖後，浮窗顯示符合條件的掉落。同類合併，依序輪播。今日依本地時間午夜切換，按掉落時間歸屬，包含尚未結束的本圖。金額為掉落時估價總和，無每小時收益，不扣成本，未定價不計金額。
 5. Windows 螢幕文字辨識只看畫面上可見的標籤，可能漏讀、重複或誤認，未拾取也可能計入。建議無邊框視窗模式。行情取自 poe.ninja，行情快取 15 分鐘，地圖追蹤清單通常在進圖時檢查 30 分鐘有效期，離線可能沿用舊資料。不同賽季或角色的當日紀錄未分開。
 
 ## 建置
 
-依序執行 npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.1。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
+依序執行 npm ci、npm run typecheck、npm test、npm run build。以 RUNTIME_DIR 指向 Electron 45.7.0 win32-x64 目錄，NSISDIR 指向含 Bin/makensis.exe 的 NSIS 目錄，執行 npm run local:win。輸出位於 release/classic-1.0.2。授權請見 LICENSE-Buddy.txt 及 assets/zh-items-LICENSE.txt。
 
 ## 版本與授權
 

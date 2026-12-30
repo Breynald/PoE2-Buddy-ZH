@@ -1,15 +1,57 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
 <style>
-*{box-sizing:border-box}body{margin:6px;background:transparent;font:14px/1.45 "Microsoft JhengHei UI",sans-serif;font-variant-numeric:tabular-nums;user-select:none;color:#e6dac0;text-shadow:0 1px 2px #000}
-main{position:relative;padding:4px;background:linear-gradient(105deg,#201b15ed,#0d0b0aee 60%,#191510eb);border:1px solid #a78653;box-shadow:inset 0 0 0 2px #100d09,inset 0 0 0 3px #624b30,0 2px 5px #000b}
-header,footer,div{display:flex;align-items:center;justify-content:space-between;gap:6px}
-header{background:linear-gradient(90deg,#231d16,#45341f88,#211a13);color:#ecd296;border-bottom:1px solid #79603c;padding:6px 9px;font:600 15px/22px "Microsoft JhengHei UI";letter-spacing:1px}
-header:before{content:"";display:block;width:8px;height:8px;flex:none;transform:rotate(45deg);background:#862f1b;box-shadow:0 0 0 1px #eba14e,0 0 0 3px #291708;margin:0 5px 0 1px}
-header span{flex:1}span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-button{color:#efd6a3;background:#2a2118;border:1px solid #85683c;font:12px/18px "Microsoft JhengHei UI";-webkit-app-region:no-drag;cursor:pointer}
-.edit{ -webkit-app-region:drag }article{padding:6px 11px}div{height:24px}strong{white-space:nowrap;color:#d8bd88;font-weight:400}
-footer{padding:7px 0 6px;margin:0 8px;border-top:1px solid #765731;text-align:center;color:#c3b193;font-size:12px;letter-spacing:1px}
-section{flex:1;min-width:0}section+section{border-left:1px solid #6f5536}
-b{display:block;white-space:nowrap;color:#ffe0a0;font:bold 20px/24px Georgia,serif;letter-spacing:0}
-small{color:#bbab91;white-space:nowrap;font-size:12px}
-</style></head><body><main><header><span></span><small></small><button hidden>鎖定</button></header><article></article><footer><section>本圖收益<b></b></section><section>今日累計<b></b></section></footer></main><script src="hud.js"></script></body></html>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:transparent;user-select:none;color:#e3d5b8;text-shadow:0 2px 2px #000,0 0 4px black;font:14px/1.35 "Microsoft JhengHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{height:86px;position:relative;display:grid;align-items:center;grid-template-columns:23% 54% 23%;padding:0 8.7%;text-align:center}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 2px 2px #000)}
+aside{font:bold 13px/19px "PMingLiU",serif;color:#d2c5aa;letter-spacing:2px;padding-top:2px}
+b{display:block;font:600 clamp(16px,3.5vw,21px)/26px Cambria,serif;letter-spacing:0;color:#ffe1a2;white-space:nowrap}
+section{min-width:0;padding:0 6%}
+header,article{display:flex;gap:8px;align-items:center;justify-content:center;height:25px}
+header{color:#ead19b;letter-spacing:1px;font:600 15px/24px "PMingLiU",serif;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#80623e,transparent) 1}
+header:before,header:after{content:"";width:5px;height:5px;transform:rotate(45deg);background:linear-gradient(135deg,#f2d99d,#594129);flex:none}
+span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}small{color:#baa880;letter-spacing:0;font:12px Georgia;white-space:nowrap}
+article{font-size:13px;color:#ded9cb}strong{white-space:nowrap;color:#e6c486;font:600 14px Cambria}
+nav,.edit article{display:none}.edit{ -webkit-app-region:drag }.edit nav{height:25px;display:flex;justify-content:center;align-items:center;gap:6px}
+button{background:linear-gradient(#473626,#1a130f);border:1px solid #97744d;color:#ffe0a3;cursor:pointer;-webkit-app-region:no-drag;font:12px/18px "Microsoft JhengHei UI";padding:0 7px}
+button:hover{border-color:#f1d093;color:white}
+@media(max-width:500px){aside{letter-spacing:0}section{padding:0 4%}article{gap:4px;font-size:12px}strong{font-size:12px}}
+</style></head><body><main>
+<svg viewBox="0 0 600 86" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="brass" x2="0" y2="1"><stop stop-color="#42362a"/><stop offset=".06" stop-color="#e1c392"/><stop offset=".13" stop-color="#624932"/><stop offset=".32" stop-color="#b2976e"/><stop offset=".48" stop-color="#584939"/><stop offset=".72" stop-color="#2b201a"/><stop offset=".93" stop-color="#8b6e4b"/><stop offset="1" stop-color="#302418"/></linearGradient>
+<linearGradient id="iron" x2="0" y2="1"><stop stop-color="#90857a"/><stop offset=".08" stop-color="#383530"/><stop offset=".25" stop-color="#191817"/><stop offset=".65" stop-color="#383530"/><stop offset=".88" stop-color="#171717"/><stop offset="1" stop-color="#73665a"/></linearGradient>
+<radialGradient id="base"><stop stop-color="#302b24"/><stop offset="1" stop-color="#100f0e"/></radialGradient>
+
+
+<pattern id="engrave" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M-4 6Q0 0 4 4T12 4T20 2" stroke="#090807" fill="none" stroke-width="3"/><path d="M-4 5Q0 -1 4 3T12 3T20 1" stroke="#736353" fill="none"/></pattern>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="end">
+<path d="M65 12L42 9 36 15 21 12 24 23 12 26 15 35 3 43 15 51 12 60 24 63 21 74 36 71 42 77 65 74" fill="url(#iron)" stroke="#100f0b" stroke-width="3"/>
+<path d="M65 12L42 9 36 15 21 12 24 23 12 26 15 35 3 43 15 51 12 60 24 63 21 74 36 71 42 77 65 74" fill="none" stroke="url(#brass)" stroke-width="2"/>
+<path d="M43 23H62L65 20H150L155 25V61L150 66H65L62 63H43Z" fill="url(#base)" stroke="#0a0908" stroke-width="6"/>
+<path d="M43 23H62L65 20H150L155 25V61L150 66H65L62 63H43Z" fill="none" stroke="url(#brass)" stroke-width="2"/>
+<g id="curl" stroke="url(#brass)" stroke-width="2" fill="#24211d"><path d="M15 39Q19 24 29 29Q23 24 25 17Q37 19 38 29Q39 15 51 15Q61 17 55 23Q51 26 49 21Q52 23 53 20Q48 15 42 28L35 38Z"/><path d="M29 19L33 28M17 31L22 33M43 10L48 14"/></g>
+<use href="#curl" transform="translate(0,86) scale(1,-1)"/>
+
+<path d="M14 43Q21 39 23 33L31 37 39 29 46 43 39 57 31 49 23 53Q21 47 14 43Z" stroke="url(#brass)" stroke-width="2" fill="url(#iron)"/><path d="M19 43L30 40 37 34 41 43 37 52 30 46Z" fill="url(#brass)" stroke="#120e09"/><path d="M24 43L37 40 35 43 37 46Z" fill="#231f1b"/>
+<path d="M170 10L164 18 166 32 160 43 166 54 164 68 170 76 176 68 174 54 180 43 174 32 176 18Z" fill="url(#iron)" stroke="url(#brass)" stroke-width="2"/>
+<path d="M170 20L171 36 176 43 171 50 170 66 169 50 164 43 169 36Z" fill="url(#brass)" stroke="#18110b"/>
+<path d="M170 38L173 43 170 48 167 43Z" fill="#18120d"/>
+</g>
+<g id="rail"><path d="M44 10H556V19H44Z" fill="url(#engrave)"/><path d="M43 9H557M46 17H554" stroke="#968064"/><path d="M43 11H557M47 18H553" stroke="#0e0b09"/>
+<path d="M248 10Q277 8 285 6L300 2 315 6Q323 8 352 10L314 13 300 19 286 13Z" fill="url(#iron)" stroke="url(#brass)"/>
+<path d="M274 10L293 8 300 4 307 8 326 10 307 11 300 16 293 11Z" fill="url(#brass)"/><path d="M295 10L300 6 305 10 300 14Z" fill="#241b10" stroke="#af9564"/></g>
+</defs>
+<rect x="33" y="7" width="534" height="72" rx="8" fill="url(#iron)" stroke="#080706" stroke-width="3"/>
+<rect x="169" y="17" width="262" height="52" fill="url(#base)" stroke="url(#brass)" stroke-width="2"/>
+<use href="#rail"/><use href="#rail" transform="translate(0,86) scale(1,-1)"/>
+<use href="#end"/><use href="#end" transform="translate(600,0) scale(-1,1)"/>
+<rect x="44" y="17" width="512" height="52" filter="url(#grain)" opacity=".1"/>
+
+</svg>
+<aside>本圖收益<b id="gross"></b></aside>
+<section><header><span id="zone"></span><small id="page"></small></header><article><span id="item"></span><strong id="price"></strong></article><nav><button id="lock">鎖定</button><button id="dock">底部置中</button></nav></section>
+<aside>今日累計<b id="total"></b></aside>
+</main><script src="hud.js"></script></body></html>
+
+

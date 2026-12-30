@@ -6,6 +6,7 @@ export type Ledger = {
   ignored: Record<string,number[]>;
   hud: boolean;
   right: boolean;
+  barPosition?: {x:number;y:number};
   position?: {x:number;y:number};
 };
 export function emptyLedger(): Ledger {
